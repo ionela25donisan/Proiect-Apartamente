@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Planificare Sistem Gestiune Apartamente</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        header { background: #333; color: white; padding: 1em; text-align: center; }
+        nav { background: #e0e0e0; padding: 1em; }
+        nav ul { list-style: none; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; }
+        nav li { margin: 0 1em; }
+        nav a { text-decoration: none; color: #333; font-weight: bold; }
+        nav a:hover { color: #007bff; }
+        section { padding: 2em; max-width: 1200px; margin: auto; background: white; margin-bottom: 1em; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 0.5em; }
+        h3 { color: #555; }
+        ul { margin-left: 1em; }
+        .mockup { border: 1px solid #ccc; margin: 1em 0; padding: 1em; background: #f9f9f9; border-radius: 4px; }
+        .mockup h3 { margin-top: 0; color: #333; }
+        .mockup-page { border: 1px solid #000; padding: 10px; width: 90%; margin: auto; background: white; }
+        .mockup-page h4 { margin-top: 0; }
+        .mockup-page table { width: 100%; border-collapse: collapse; }
+        .mockup-page th, .mockup-page td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .mockup-page th { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Planificare Sistem Gestiune Apartamente</h1>
+        <p>Sistem complet pentru gestionarea apartamentelor cu facturi, chirii, întreținere, acte și chiriași</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#overview">Prezentare Generală</a></li>
+            <li><a href="#features">Funcționalități</a></li>
+            <li><a href="#tech">Tehnologii</a></li>
+            <li><a href="#db">Schema Bazei de Date</a></li>
+            <li><a href="#structure">Structura Fișierelor</a></li>
+            <li><a href="#ui">Design Interfață</a></li>
+            <li><a href="#plan">Plan Dezvoltare</a></li>
+            <li><a href="#mockups">Mockups Complete</a></li>
+        </ul>
+    </nav>
+    <section id="overview">
+        <h2>Prezentare Generală Proiect</h2>
+        <p>Acest proiect este un sistem de gestiune a apartamentelor conceput pentru a gestiona diverse aspecte ale administrării proprietăților, inclusiv facturi, chirii, întreținere, documente și chiriași.</p>
+        <h3>Obiective</h3>
+        <ul>
+            <li>Oferi un instrument cuprinzător pentru administratorii de proprietăți pentru a gestiona apartamentele eficient.</li>
+            <li>Include funcționalități pentru urmărirea financiară, programarea întreținerii, stocarea documentelor și gestionarea chiriașilor.</li>
+        </ul>
+        <h3>Domeniu</h3>
+        <ul>
+            <li>Aplicație web folosind HTML, CSS, JS, PHP, MySQL.</li>
+            <li>Interfață prietenoasă pentru navigare ușoară și gestionarea datelor.</li>
+        </ul>
+    </section>
+    <section id="features">
+        <h2>Funcționalități</h2>
+        <h3>Facturi</h3>
+        <ul>
+            <li>Creează și gestionează facturi pentru utilități, servicii etc.</li>
+            <li>Urmărește statusul plăților.</li>
+        </ul>
+        <h3>Chirii</h3>
+        <ul>
+            <li>Înregistrează plăți de chirie.</li>
+            <li>Generează declarații de chirie.</li>
+        </ul>
+        <h3>Întreținere</h3>
+        <ul>
+            <li>Programează și urmărește sarcini de întreținere.</li>
+            <li>Atribuie chiriașilor sau personalului.</li>
+        </ul>
+        <h3>Documente</h3>
+        <ul>
+            <li>Stochează și organizează documente importante (contracte de închiriere, acte etc.).</li>
+            <li>Caută și recuperează documente.</li>
+        </ul>
+        <h3>Chiriași</h3>
+        <ul>
+            <li>Gestionați informațiile chiriașilor.</li>
+            <li>Urmăriți acordurile de închiriere.</li>
+        </ul>
+    </section>
+    <section id="tech">
+        <h2>Tehnologii</h2>
+        <ul>
+            <li>Frontend: HTML, CSS, JavaScript</li>
+            <li>Backend: PHP</li>
+            <li>Bază de date: MySQL</li>
+            <li>Server: HTTP (Apache/XAMPP)</li>
+        </ul>
+    </section>
+    <section id="db">
+        <h2>Schema Bazei de Date</h2>
+        <h3>Tabele</h3>
+        <ul>
+            <li><strong>tenants</strong> (id, name, email, phone, lease_start, lease_end)</li>
+            <li><strong>apartments</strong> (id, address, tenant_id)</li>
+            <li><strong>invoices</strong> (id, apartment_id, amount, due_date, paid)</li>
+            <li><strong>rents</strong> (id, apartment_id, amount, paid_date)</li>
+            <li><strong>maintenance</strong> (id, apartment_id, description, status, date)</li>
+            <li><strong>documents</strong> (id, name, type, file_path, apartment_id)</li>
+        </ul>
+    </section>
+    <section id="structure">
+        <h2>Structura Fișierelor</h2>
+        <pre>
+/project-root/
+- index.php
+- css/
+  - style.css
+- js/
+  - script.js
+- php/
+  - db.php
+  - functions.php
+- templates/
+  - header.php
+  - footer.php
+- uploads/ (pentru documente)
+        </pre>
+    </section>
+    <section id="ui">
+        <h2>Design Interfață Utilizator</h2>
+        <h3>Pagini</h3>
+        <ul>
+            <li>Dashboard: Prezentare generală a metricilor cheie.</li>
+            <li>Chiriași: Listă și gestionați chiriași.</li>
+            <li>Apartamente: Listă și gestionați apartamente.</li>
+            <li>Facturi: Gestionați facturi.</li>
+            <li>Chirii: Gestionați plăți de chirie.</li>
+            <li>Întreținere: Programează și urmărește întreținerea.</li>
+            <li>Documente: Încărcați și vizualizați documente.</li>
+        </ul>
+        <h3>Principiile Design-ului</h3>
+        <ul>
+            <li>Design curat, modern.</li>
+            <li>Aspect responsiv.</li>
+            <li>Navigare ușoară.</li>
+        </ul>
+    </section>
+    <section id="plan">
+        <h2>Plan Dezvoltare</h2>
+        <h3>Faza 1: Planificare și Design</h3>
+        <ul>
+            <li>Creează specificații.</li>
+            <li>Design schema bazei de date.</li>
+            <li>Plan UI/UX.</li>
+        </ul>
+        <h3>Faza 2: Dezvoltare Backend</h3>
+        <ul>
+            <li>Configurează baza de date.</li>
+            <li>Dezvoltă scripturi PHP pentru operațiuni CRUD.</li>
+        </ul>
+        <h3>Faza 3: Dezvoltare Frontend</h3>
+        <ul>
+            <li>Creează șabloane HTML.</li>
+            <li>Implementează stilizare CSS.</li>
+            <li>Adaugă JavaScript pentru interactivitate.</li>
+        </ul>
+        <h3>Faza 4: Testare și Implementare</h3>
+        <ul>
+            <li>Testează toate funcționalitățile.</li>
+            <li>Implementează pe server.</li>
+        </ul>
+    </section>
+    <section id="mockups">
+        <h2>Mockups Complete ale Proiectului</h2>
+        <div class="mockup">
+            <h3>Dashboard</h3>
+            <div class="mockup-page">
+                <h4>Bun venit în Sistemul de Gestiune Apartamente</h4>
+                <p><strong>Număr total apartamente:</strong> 10</p>
+                <p><strong>Chiriași activi:</strong> 8</p>
+                <p><strong>Facturi neplătite:</strong> 3</p>
+                <p><strong>Sarcini de întreținere deschise:</strong> 2</p>
+                <button>Vizualizează Detalii</button>
+            </div>
+        </div>
+        <div class="mockup">
+            <h3>Listă Chiriași</h3>
+            <div class="mockup-page">
+                <h4>Chiriași</h4>
+                <table>
+                    <tr><th>Nume</th><th>Email</th><th>Telefon</th><th>Acțiuni</th></tr>
+                    <tr><td>John Doe</td><td>john@example.com</td><td>123-456-7890</td><td><button>Editează</button> <button>Șterge</button></td></tr>
+                    <tr><td>Jane Smith</td><td>jane@example.com</td><td>098-765-4321</td><td><button>Editează</button> <button>Șterge</button></td></tr>
+                </table>
+                <button>Adaugă Chiriaș Nou</button>
+            </div>
+        </div>
+        <div class="mockup">
+            <h3>Facturi</h3>
+            <div class="mockup-page">
+                <h4>Facturi</h4>
+                <table>
+                    <tr><th>Apartament</th><th>Sumă</th><th>Data Scadenței</th><th>Status</th><th>Acțiuni</th></tr>
+                    <tr><td>Apt 101</td><td>150 RON</td><td>2023-06-01</td><td>Neplătit</td><td><button>Marchează Plătit</button></td></tr>
+                    <tr><td>Apt 102</td><td>200 RON</td><td>2023-06-15</td><td>Plătit</td><td><button>Vizualizează</button></td></tr>
+                </table>
+                <button>Creează Factură Nouă</button>
+            </div>
+        </div>
+        <div class="mockup">
+            <h3>Întreținere</h3>
+            <div class="mockup-page">
+                <h4>Sarcini de Întreținere</h4>
+                <table>
+                    <tr><th>Apartament</th><th>Descriere</th><th>Status</th><th>Data</th><th>Acțiuni</th></tr>
+                    <tr><td>Apt 101</td><td>Reparare robinet</td><td>În așteptare</td><td>2023-05-10</td><td><button>Marchează Finalizat</button></td></tr>
+                    <tr><td>Apt 203</td><td>Vopsire perete</td><td>Finalizat</td><td>2023-05-05</td><td><button>Vizualizează</button></td></tr>
+                </table>
+                <button>Adaugă Sarcină Nouă</button>
+            </div>
+        </div>
+        <div class="mockup">
+            <h3>Documente</h3>
+            <div class="mockup-page">
+                <h4>Documente</h4>
+                <ul>
+                    <li>Contract_Inchiriere_Apt101.pdf <button>Descarcă</button></li>
+                    <li>Factura_Utilitati_Mai.pdf <button>Descarcă</button></li>
+                </ul>
+                <input type="file" /> <button>Încarcă Document</button>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+            <li>Element 1</li>
+            <li>Element 2</li>
+            <li>Element 3</li>
+            <li>Element 4</li>
+            <li>Element 5</li>
+        </ul>
+
+        <ol>
+            <li>Element 1</li>
+            <li>Element 2</li>
+            <li>Element 3</li>
+            <li>Element 4</li>
+            <li>Element 5</li>
+        </ol>
+
+        <hr>
+
+        <!--
+            Comentariu HTML     
+        -->
+
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="3">Coloana 1</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th rowspan="2">Coloana 4</th>
+                    <td>Coloana 5</td>
+                    <td>Coloana 6</td>
+                </tr>
+                <tr>
+                    <td>Coloana 7</td>
+                    <td>Coloana 8</td>
+                </tr>
+                <tr>
+                    <th>Coloana 9</th>
+                    <td>Coloana 10</td>
+                    <td>Coloana 11</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3">Totals</th>
+                </tr>
+            </tfoot>
+        </table>
+    </body>
+</html>
